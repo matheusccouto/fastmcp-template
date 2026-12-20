@@ -1,23 +1,21 @@
 # AGENTS.md
 
-## Commands
+## Verification
 
-- Install / sync: `uv sync` (use `uv sync --locked` in CI; commit `uv.lock` after dependency changes)
-- Run server (uses `fastmcp.json`, defaults to stdio): `uv run fastmcp run`
-- Run over HTTP: `uv run fastmcp run --transport http --host 127.0.0.1 --port 8000`
-- Format check / fix: `uv run ruff format --check` / `uv run ruff format`
-- Lint: `uv run ruff check`
-- Type check: `uv run ty check`
-- Test: `uv run pytest`
+Run before finishing any change (and commit `uv.lock` after dependency changes):
 
-## Conventions
+```bash
+uv run ruff format --check && uv run ruff check && uv run ty check && uv run pytest
+```
 
-- Expose the `FastMCP` instance as `mcp` in `server.py` (referenced by `fastmcp.json`).
-- Test MCP tools, resources, and prompts in-process with `fastmcp.Client(mcp)` and async `pytest` tests (`asyncio_mode = "auto"`, no `@pytest.mark.asyncio` decorator needed).
-- Keep `ruff` (`select = ["ALL"]`) and `ty` (`all = "error"`) green without adding new broad ignores; `assert` (`S101`) is allowed only under `tests/`.
-- Run format check, lint, type check, and tests before finishing any change.
+Run the server locally (reads `fastmcp.json`): `uv run fastmcp run`
 
-## Primary Documentation
+## Rules
+
+- Do not weaken `ruff` or `ty` rules in `pyproject.toml` or add `# noqa` / `# type: ignore` suppressions without a specific reason.
+- Test MCP tools, resources, and prompts in-process via `fastmcp.Client(mcp)` — do not spawn a server or bypass MCP by calling tool functions directly.
+
+## Docs
 
 - FastMCP: https://gofastmcp.com/llms.txt (append `.md` to doc URLs for Markdown)
 - uv: https://docs.astral.sh/uv/llms.txt
