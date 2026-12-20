@@ -36,26 +36,10 @@ target-version = "py315"
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    # No required copyright headers
-    "CPY001",
-    # Rules conflicting with Ruff's formatter
-    "W191",
-    "E111",
-    "E114",
-    "E117",
-    "D203",
-    "D206",
-    "D300",
-    "Q000",
-    "Q001",
-    "Q002",
-    "Q003",
-    "Q004",
-    "COM812",
-    "COM819",
-    "ISC002",
-    # Resolve mutually exclusive docstring summary rule (keep D212)
-    "D213",
+    "CPY001", # No required copyright headers
+    "COM812", # Conflicts with Ruff's formatter
+    "D203",   # Conflicts with D211 (and Ruff's formatter)
+    "D213",   # Conflicts with D212
 ]
 
 [tool.ruff.lint.per-file-ignores]
