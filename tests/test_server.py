@@ -8,10 +8,6 @@ lazy from fastmcp.client.transports import FastMCPTransport
 
 from fastmcp_template.server import mcp
 
-FIRST_ADDEND = 2
-SECOND_ADDEND = 3
-EXPECTED_SUM = 5
-
 
 @pytest.fixture
 async def mcp_client() -> AsyncIterator[Client[FastMCPTransport]]:
@@ -29,8 +25,5 @@ async def test_list_tools(mcp_client: Client[FastMCPTransport]) -> None:
 
 async def test_add_tool(mcp_client: Client[FastMCPTransport]) -> None:
     """Calling the add tool returns the sum of two integers."""
-    result = await mcp_client.call_tool(
-        "add",
-        {"a": FIRST_ADDEND, "b": SECOND_ADDEND},
-    )
-    assert result.data == EXPECTED_SUM
+    result = await mcp_client.call_tool("add", {"a": 2, "b": 3})
+    assert result.data == 5

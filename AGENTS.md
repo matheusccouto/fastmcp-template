@@ -2,13 +2,16 @@
 
 ## Verification
 
-Run before finishing any change (and commit `uv.lock` after dependency changes):
+Run before finishing any change:
 
 ```bash
-uv run ruff format --check && uv run ruff check && uv run ty check && uv run pytest
+uv run ruff format --check
+uv run ruff check
+uv run ty check
+uv run pytest
 ```
 
-Run the server locally (reads `fastmcp.json`): `uv run fastmcp run`
+Run the server locally: `uv run fastmcp run`
 
 ## Rules
 
@@ -17,9 +20,9 @@ Run the server locally (reads `fastmcp.json`): `uv run fastmcp run`
 
 ## Docs
 
-- FastMCP: https://gofastmcp.com/llms.txt (append `.md` to doc URLs for Markdown)
+- FastMCP: https://gofastmcp.com/llms.txt
 - uv: https://docs.astral.sh/uv/llms.txt
 - ruff: https://docs.astral.sh/ruff/llms.txt
 - ty: https://docs.astral.sh/ty/llms.txt
-- pytest: https://docs.pytest.org/en/stable/
+- pytest: https://docs.pytest.org/en/stable/_sources/index.rst.txt
 - GitHub Actions: https://docs.github.com/api/article/body?pathname=/en/actions/
