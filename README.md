@@ -1,6 +1,6 @@
 # fastmcp-template
 
-Minimal, opinionated Python 3.15 template for [FastMCP](https://gofastmcp.com/) servers powered by `uv`, `ruff`, `ty`, `pytest`, and GitHub Actions.
+Minimal Python 3.15 template for [FastMCP](https://gofastmcp.com/) servers powered by `uv`, `ruff`, `ty`, `pytest`, and GitHub Actions.
 
 ## Quickstart
 
@@ -9,11 +9,7 @@ uv sync
 uv run fastmcp run
 ```
 
-Run over Streamable HTTP instead of stdio:
-
-```bash
-uv run fastmcp run --transport http --host 127.0.0.1 --port 8000
-```
+Runs over Streamable HTTP at `http://127.0.0.1:8000/mcp` (configured in `fastmcp.json`). Override to stdio locally with `uv run fastmcp run --transport stdio`.
 
 ## Checks
 
